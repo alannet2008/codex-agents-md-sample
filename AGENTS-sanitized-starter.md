@@ -15,6 +15,25 @@ own values. Do not commit OAuth tokens, API keys, or private account IDs to a pu
 - HyperFrames for HTML/CSS/JS video composition and MP4 rendering
 - Optional YouTube/Google OAuth credentials for upload
 
+## File Revision And Archive Rule
+Before deleting, replacing, or significantly modifying a file produced by this workflow, create an
+`Archive/` folder inside the current video project folder if it does not already exist. Copy the
+current version into a timestamped subfolder under `Archive/`, then update the active file in the
+main project folder.
+
+This applies to files such as:
+- `script.txt`
+- timing spreadsheets
+- `overlays.json`
+- `hyperframes/index.html`
+- rendered videos
+- thumbnails
+- graphics
+- `prompt.txt`
+
+Never overwrite an approved or previously reviewed production file without preserving the old
+version first.
+
 ## Standard Workflow
 
 ### Step 1 - Topic
@@ -67,6 +86,9 @@ Script rules:
 - Do not invent statistics or factual claims.
 - Keep visual notes out of the narration.
 - Use compatible pause tags if the target tool supports them.
+- For longer videos, include an intentional spoken close, such as a short like/subscribe/thanks
+  message, unless the user asks for a different ending.
+- Include an end overlay or byline during the spoken close.
 - End with a final pause when appropriate.
 
 Present:
@@ -78,8 +100,21 @@ The full narration script.
 A human-readable table with timing, overlay type, on-screen text or visual description, asset name
 or prompt, placement, and animation.
 
+Anchor overlay timing to the narration cue it supports, not only to an estimated clock time. For
+example, note that a graphic should appear when the presenter starts talking about script approval,
+graphics review, avatar rendering, or final assembly.
+
 **Graphics To Generate**
 A numbered list of filenames and full prompts.
+
+Also create a reviewable timing workbook, such as `script-timing.xlsx`, before graphics are
+generated. Include:
+- narration sections or paragraphs
+- estimated start and end time
+- overlay or graphic timing
+- graphic filename, HyperFrames-native text description, or graphic prompt
+- placement and animation notes
+- planned HeyGen scene boundaries if the script needs to be split
 
 Ask:
 
@@ -109,6 +144,7 @@ Do not create the HeyGen video or final composition until the graphics are appro
 ### Step 7 - Save Production Package
 Save the approved production files:
 - `script.txt`
+- `script-timing.xlsx` or another reviewable timing workbook
 - `overlays.json`
 - `graphics-prompts.md`
 - `graphics/`
@@ -122,10 +158,16 @@ Recommended behavior:
 - Use the selected avatar/look.
 - Use the avatar default voice unless the user specifies another voice.
 - Preserve approved script pause tags.
+- If the script is too long for one render, split it into multiple presenter render segments only at
+  paragraph boundaries. Keep each segment safely under the provider's script length limit and add a
+  short pause at the end of non-final segments so joins do not feel rushed.
 - Do not burn captions unless explicitly requested.
 - Use Avatar V when supported.
 - Poll until the video is completed or a real failure is returned.
 - Download the completed presenter video as `video.mp4`.
+- After the presenter video or scene renders complete, reconcile overlay timing against the actual
+  avatar delivery before building the final composition. Update the timing workbook and
+  `overlays.json` when the real speech pace differs from the estimate.
 
 ### Step 9 - HyperFrames Composition
 Create `hyperframes/index.html` inside the output folder.
@@ -136,7 +178,13 @@ The composition should:
 - delay the presenter layer until after the title card
 - render overlays, generated graphics, user-provided graphics, zooms, transitions, and timing
 - use readable text and consistent placement zones
+- use full-screen or larger reading moments for detailed graphics when viewers need to inspect them
 - register a paused timeline in `window.__timelines[compositionId]`
+
+For graphics-friendly presenter layouts with a clear display area, optionally use a persistent
+virtual display panel. This keeps a subtle background, texture, or filler image visible when no
+active graphic is on screen. Render normal overlays above this panel. Use this only for layouts
+where the display area is calibrated and will not cover the presenter.
 
 Render the final video with HyperFrames, for example:
 
