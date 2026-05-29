@@ -215,17 +215,4 @@ If a YouTube channel was selected and the final video is approved:
 - Upload the thumbnail for normal long-form videos.
 - Save the upload metadata in `prompt.txt`.
 
-## Suggested Starter Prompt
-```text
-I would like to create a Codex workflow that lets me generate a script on a given topic, use my
-HeyGen account to generate an avatar presenter video from that script, use Codex to generate images
-and graphics for the video, and then use HyperFrames to put everything together into a final video.
-Walk me through this process step by step. I know I will need access credentials or API setup for
-YouTube and HeyGen.
-```
 
-## Safety Notes
-- Keep API keys and OAuth tokens outside public files.
-- Use placeholders in shared examples.
-- Require human approval before publishing or uploading.
-- Save enough production metadata to make every video reproducible.
