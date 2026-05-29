@@ -1,7 +1,9 @@
 
 # Sample AGENTS.md Template for Codex
 
-This repository contains a sample AGENTS.md file you can copy and adapt for your own Codex projects.
+This repository contains a sample AGENTS.md file you can copy and adapt for your own Codex projects. 
+You can view a video created with this Codex Agent here: https://youtu.be/8B-zRcBVyTU?si=OvYiI7y1_gJfEQ37
+
 
 ## How to use it
 
